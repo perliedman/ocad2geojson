@@ -49,7 +49,7 @@ module.exports = class Crs {
       y: northing,
       m: scale,
       i: gridId,
-      a: grivation,
+      a: grivation = '0',
     } = scalePar
 
     this.easting = Number(easting)
@@ -95,10 +95,10 @@ module.exports = class Crs {
       (coord[0] - this.easting) / hundredsMmToMeter / this.scale,
       (coord[1] - this.northing) / hundredsMmToMeter / this.scale,
     ]
-    coord = rotate(coord, this.grivation)
+    const rotated = rotate(map, this.grivation)
     return coord instanceof TdPoly
-      ? new TdPoly(map[0], map[1], coord.xFlags, coord.yFlags)
-      : map
+      ? new TdPoly(rotated[0], rotated[1], coord.xFlags, coord.yFlags)
+      : rotated
   }
 }
 
